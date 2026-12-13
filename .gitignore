@@ -1,0 +1,11 @@
+.venv/
+.env
+*.tfstate*
+.terraform/
+*tfplan*
+*.vdi
+*.img
+*.iso
+*.ova
+*.zip
+__pycache__/

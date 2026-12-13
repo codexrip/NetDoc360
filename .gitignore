@@ -3,6 +3,7 @@
 *.tfstate*
 .terraform/
 *tfplan*
+*.auto.tfvars.json
 *.vdi
 *.img
 *.iso
@@ -11,4 +12,11 @@
 __pycache__/
 netdoctor.db
 lab/
-*.auto.tfvars.json
+netdoctor.db
+lab/
+.env
+*.db
+.venv/
+terraform/.terraform/
+*.tfstate
+*.tfstate.*

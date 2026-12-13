@@ -1,6 +1,7 @@
 """Post-fix verification: re-audit, Terraform drift check, and live traffic evidence."""
 import time
 
+import db
 import terraform_runner as tf
 from audit import run_audit
 
@@ -31,8 +32,9 @@ def traffic_probe(client, seconds=6):
 
 def run_verification(client):
     checks = []
-    findings = run_audit(client)
-    checks.append({"name": "Audit AC-01 compliant", "passed": not findings})
+    pols = [dict(r) for r in db.q("SELECT * FROM policies WHERE state IN ('pending','active')")]
+    findings = run_audit(client, pols)
+    checks.append({"name": f"All {1 + len(pols)} policies compliant (audit)", "passed": not findings})
     try:
         d = tf.drift()
         checks.append({"name": "Terraform reports no drift", "passed": d == 0})

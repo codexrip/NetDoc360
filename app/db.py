@@ -18,6 +18,9 @@ CREATE TABLE IF NOT EXISTS remediations (
   id INTEGER PRIMARY KEY AUTOINCREMENT, finding_id INTEGER, plan_file TEXT, plan_hash TEXT,
   plan_text TEXT, status TEXT, verification_json TEXT, decided_by TEXT,
   created_at TEXT, updated_at TEXT);
+CREATE TABLE IF NOT EXISTS policies (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, key TEXT UNIQUE, name TEXT, chain TEXT, src TEXT, dst TEXT,
+  protocol TEXT, dst_port TEXT, reason TEXT, state TEXT, created_at TEXT);
 CREATE TABLE IF NOT EXISTS history (
   id INTEGER PRIMARY KEY AUTOINCREMENT, ts TEXT, actor TEXT, action TEXT, details TEXT);
 """

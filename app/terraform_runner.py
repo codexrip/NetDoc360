@@ -1,5 +1,6 @@
 """Runs Terraform for NetDoctor 360. Terraform is the ONLY component that changes the router."""
 import hashlib
+import json
 import os
 import subprocess
 import time
@@ -65,3 +66,9 @@ def drift():
     """0 = router matches Terraform, 2 = differences, 1 = error."""
     rc, _ = _run(["plan", "-input=false", "-no-color", "-detailed-exitcode"])
     return rc
+
+
+def write_policies(policies):
+    """Write the desired extra policies (key -> fields) where Terraform auto-loads them."""
+    data = {"policies": policies}
+    (TF_DIR / "policies.auto.tfvars.json").write_text(json.dumps(data, indent=2))

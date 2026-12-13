@@ -11,3 +11,4 @@
 __pycache__/
 netdoctor.db
 lab/
+*.auto.tfvars.json

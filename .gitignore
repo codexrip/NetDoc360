@@ -9,3 +9,5 @@
 *.ova
 *.zip
 __pycache__/
+netdoctor.db
+lab/
